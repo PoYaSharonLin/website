@@ -23,7 +23,7 @@ Thus, the overall logic is:
 ---
 
 ## STEP 1: Create UI interface
-The UI interface is what your theory goes in to practice. Using the paper as an example, we create a diet behavior self-reporting survey page, where respondents need to report their diet behavior using a customized slider bar, aiming to increase the laggings and therefore induce response costs. 
+The UI interface is what your theory goes in to practice. Using our study as an example, we created a diet behavior self-reporting survey page, where respondents report their diet behavior using a customized friction-added slider bar, which adds lag and therefore induces response costs. 
 
 One thing note-worthy is that each element in the User Interface should be uniquely identifiable, so that we can attach event listeners to them and track user interactions accurately. This can be achieved by assigning unique IDs or classes to HTML elements, which allows us to easily select them using JavaScript and attach the necessary event listeners.
 
@@ -32,16 +32,16 @@ Once we have our UI interface set up, we can attach event listeners to capture u
 
 ### What events should we listen to? 
 
-The next natural question arrises: which events should we listen to? The answer depends on the specific user behaviors we want to track and analyze. Take our own study as an example, we are interested in understanding:
+The next natural question arises: which events should we listen to? The answer depends on the specific user behaviors we want to track and analyze. Take our own study as an example, we are interested in understanding:
 
 1. What does respondent do before they use the slider bar? 
 - What will non-misreporting respondents do before they answer compared to misreporters? 
-- Will respondent under *Encourgement-Offering condition* express more interaction with the question itself, showing that mouse movement as simulated action (Hostetter & Alibali, 2008) compared to misreporters? (which could support the idea that encouragement-offering condition can increase cognotive level and therefore reduce misreporting)
+- Will respondents in the *hope appeal condition* interact more with the question itself, reflecting mouse movement as simulated action (Hostetter & Alibali, 2008), compared to misreporters? (This could support the idea that the hope appeal increases cognitive engagement and therefore reduces misreporting.)
 
 2. How users interact with the slider bar?
 - Do misreporters demonstrate more response competition (moving between desired action and potential distracting actions) compared to non-misreporters according to Weinmann et al., 2022? 
 
-According to DOM element events https://www.w3schools.com/jsref/dom_obj_event.asp, we generally know that we would want to listen to `mousemove`, `click`, and `scroll` events. However, the details can be more nuanced then we thought as we think about the scenarios. 
+According to the [DOM element events](https://www.w3schools.com/jsref/dom_obj_event.asp) reference, we generally know that we would want to listen to `mousemove`, `click`, and `scroll` events. However, the details can be more nuanced than we thought as we think about the scenarios. 
 
 ### Events for 1. What does respondent do before they use the slider bar? 
 Let's first address the mouse movements we need for 1. What does respondent do before they use the slider bar? 
@@ -96,12 +96,14 @@ Below is the table of events we are listening to when respondents are moving the
 
 ## STEP 3: Define the data structure 
 (how the rows gonna look like e.g x, y position of mouse, timestamp, event name, element name)
-This is a rather minor step. The data structure can be defined in which ever way that suit you and whichever naming convention that you prefer, e.g. kebab, snake, camel etc. However, if you expect that your data structure will be changed constantly and you have the need of conducting data serialization, it is better to opt for MsgPack rather than Protobuf, since the former does not require developer to define a fixed schema. For more infromation about the comparison between MsgPack and Protobuf, please refer to this article: [Protobuf vs MessagePack](../protobuf-vs-msgpack).
+This is a rather minor step. The data structure can be defined in which ever way that suit you and whichever naming convention that you prefer, e.g. kebab, snake, camel etc. However, if you expect that your data structure will be changed constantly and you have the need of conducting data serialization, it is better to opt for MsgPack rather than Protobuf, since the former does not require developer to define a fixed schema. For more information about the comparison between MsgPack and Protobuf, please refer to this article: [Protobuf vs MessagePack](../protobuf-vs-msgpack).
 
 ## STEP 4: Revisit event listener logic and data collected to make sure we can do analysis on that 
 
-## STEP 5: Upload the data to the server for storage and analysis
+This step will be covered in a future post in this series.
 
+## STEP 5: Upload the data to the server for storage and analysis
+As described in the [overview](../user_behavior_tracking), the collected rows are serialized with MessagePack and uploaded to Amazon S3 in batches while respondents are still answering, so that little data is left to upload when they submit the survey. Uploading pauses when the page is hidden (`visibilitychange`, Table 1) and resumes when it becomes visible again.
 
 ## References:
 

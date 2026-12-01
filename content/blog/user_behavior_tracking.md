@@ -3,7 +3,7 @@ title: "User Behavior Tracking System: Overview"
 date: 2026-04-05
 tags: ["user-behavior"]
 categories: ["engineering", "research"]
-description: "This blog describe the process of building a user behavior tracking system, which is a crucial component for data-driven decision making in modern applications. The blog will cover the technical stacks used in the implementation, including data collection, storage, and analysis."
+description: "This blog describes the process of building a user behavior tracking system, which is a crucial component for data-driven decision making in modern applications. The blog will cover the technical stacks used in the implementation, including data collection, storage, and analysis."
 draft: false
 ---
 
@@ -34,8 +34,8 @@ For detailed description of which event we are listening to and how we implement
 
 ---
 
-### 02 Data Processing: This component is responsible for transforming raw data into a format suitable for uploding
-*Common Storage Methods*: 
+### 02 Data Processing: This component is responsible for transforming raw data into a format suitable for uploading
+*Common Processing Methods*: 
 <br>
 Common data processing methods include data cleaning (e.g., handling missing values, removing outliers), data transformation (e.g., normalizing data, encoding categorical variables), and data aggregation (e.g., summarizing data at different levels of granularity) and decide the data type for storage (e.g., JSON, CSV, binary formats like msgpack).
 
@@ -46,7 +46,7 @@ For our case, data cleaning is not necessary since we are collecting data at the
 
 ---
 
-### 03 Data Storage: Once the data is collected, it needs to be stored efficiently for
+### 03 Data Storage: Once the data is collected, it needs to be stored efficiently for later analysis
 
 *Common Storage Methods*: 
 <br>
@@ -64,6 +64,8 @@ We choose Amazon S3 for data storage for a couple of reasons:
 ---
 
 ### 04 Data Analysis: This component is responsible for analyzing the stored data to extract insights
+
+In our study, the analysis compares trace measures, such as mouse movement speed, across experimental conditions. The analysis pipeline will be covered in a future post in this series.
 
 
 ---
