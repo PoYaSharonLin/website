@@ -1,5 +1,7 @@
-<footer class="text-sm border-t border-gray-300 dark:border-gray-700 {{ if .IsHome }} pt-2 {{ else }} py-6 {{ end }}">
+{{ with .Site.Params.copyright }}
+<footer class="text-sm border-t border-gray-300 dark:border-gray-700 {{ if $.IsHome }} pt-2 {{ else }} py-6 {{ end }}">
   <div class="max-w-7xl mx-auto px-8 text-center">
-    <p class="markdownify">{{ .Site.Params.copyright | markdownify | replaceRE `<a href="(https?://[^"]+)"` `<a href="$1" target="_blank" rel="noopener noreferrer"` | safeHTML }}</p>
+    <p class="markdownify">{{ . | markdownify | replaceRE `<a href="(https?://[^"]+)"` `<a href="$1" target="_blank" rel="noopener noreferrer"` | safeHTML }}</p>
   </div>
 </footer>
+{{ end }}

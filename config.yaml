@@ -18,8 +18,8 @@ params:
   title: PoYaSharon Lin
   author: PoYaSharon Lin
   description: Personal website of PoYaSharon Lin
-  copyright: >-
-    Deployed on [GitHub Pages](https://pages.github.com/) 
+  # copyright: >-
+  #   Deployed on [GitHub Pages](https://pages.github.com/)
   theme:
     mainTheme: light
     showAttribute: true
@@ -54,9 +54,9 @@ params:
       # - icon: fab fa-twitter
       #   url: "#"
       #   title: Twitter
-      - icon: fab fa-orcid
-        url: "https://orcid.org/0009-0002-7468-1526"
-        title: Orcid
+      # - icon: fab fa-orcid
+      #   url: "https://orcid.org/0009-0002-7468-1526"
+      #   title: Orcid
       # - icon: ai ai-google-scholar
       #   url: "#"
       #   title: Google Scholar
