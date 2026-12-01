@@ -1,11 +1,22 @@
 {{ define "main" }}
 <div class="max-w-7xl mx-auto px-8 py-12">
-  <script src="/pagefind/pagefind-ui.js"></script>
+  {{/* Pagefind assets are generated after the Hugo build (see .github/workflows/hugo.yaml) */}}
+  <link href="{{ `pagefind/pagefind-ui.css` | relURL }}" rel="stylesheet">
+  <script src="{{ `pagefind/pagefind-ui.js` | relURL }}"></script>
   <div id="search"></div>
   <script>
     window.addEventListener("DOMContentLoaded", (event) => {
-      new PagefindUI({ element: "#search", showSubResults: true });
+      new PagefindUI({ element: "#search", showSubResults: true, showImages: false });
     });
   </script>
 </div>
+<style>
+  .dark #search {
+    --pagefind-ui-primary: #e2e8f0;
+    --pagefind-ui-text: #cbd5e1;
+    --pagefind-ui-background: #1e293b;
+    --pagefind-ui-border: #475569;
+    --pagefind-ui-tag: #334155;
+  }
+</style>
 {{ end }}
