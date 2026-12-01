@@ -183,7 +183,7 @@ params:
 
           *Authors:* Po-Ya Lin, Edgar Alexander Duron Ramos, and Soumya Ray
 
-      - title: "Hybrid Electric Vehicle Sales Prediction using ANN, ANFIS, and E-Word-of-Mouth"
+      - title: "Hybrid Electric Vehicle Sales Prediction Using ANN, ANFIS, and Electronic Word of Mouth"
         # url: "https://drive.google.com/file/d/1kPSxWki2qHDU6GOjUp6GFk7taJx2MCSV/view?usp=sharing"
         logo: https://web.ncku.edu.tw/var/file/0/1000/img/1215/ncku-logo1.jpg
         description: |
@@ -191,25 +191,23 @@ params:
 
           *National Science and Technology Council (NSTC) Project Number:* NSTC 112-2813-C-006-026-H
 
+          *Advisor:* Prof. Lih-Chyun Shu
+
           *Summary:*
 
-          Hybrid Electric Vehicles (HEVs) dominate Taiwan's electrified vehicle market starting from 2021, 
-          yet most sales forecasting research focuses on traditional statistical model and past sales data, 
-          leaving a gap in understanding whether appling neural network models and online consumer signals improves the prediction accuracy in HEV demand. 
-          The researchers trained both classical Artificial Neural Network (ANN) and 
-          an Adaptive Neuro-Fuzzy Inference System (ANFIS) on 16 macroeconomic and 
-          raw material indicators, then tested whether adding e-WOM data — 
-          sentiment scores from the Mobile01 forum and Google Search Trends — 
-          improved forecast accuracy, measured by MAPE. Contrary to prior literature, 
-          ANFIS performed substantially worse than ANN (82% vs. 24% MAPE), 
-          and incorporating e-WOM did not consistently reduce prediction error. 
-          However, this may reflect the limitations of the data source 
-          rather than a fundamental weakness of e-WOM itself — Mobile01, 
-          while Taiwan's largest auto forum, captures only a narrow slice of 
-          online consumer discourse and may skew toward enthusiasts 
-          rather than the broader HEV buying public. 
-          Future work incorporating a wider range of platforms — 
-          such as PTT, Dcard, or social media — may yet vindicate e-WOM as a meaningful predictor of HEV sales.
+          Hybrid electric vehicles (HEVs) have led Taiwan's electrified vehicle market since 2021,
+          yet most sales forecasting research relies on traditional statistical models and past sales data.
+          This project asked whether neural network models and online consumer discussion improve
+          forecasts of monthly HEV sales in Taiwan. It trained an Artificial Neural Network (ANN) and
+          an Adaptive Neuro-Fuzzy Inference System (ANFIS) on 16 macroeconomic and raw material indicators,
+          then tested whether adding discussion volume on Mobile01, Taiwan's largest online forum,
+          improved forecast accuracy, measured by MAPE. ANFIS performed substantially worse than ANN
+          (82% vs. 24% MAPE), and forum discussion volume added limited value to the forecasts.
+          This was attributed mainly to reverse causality: new owners may post about their cars after buying them,
+          so discussion can follow sales rather than predict them.
+          Because observational forum data cannot separate these two directions, the next step was a design
+          that rules out reverse causality. The follow-up master's research at National Tsing Hua University therefore
+          uses randomized experiments, assigning a message intervention before measuring how people respond.
   project:
     title: Projects
     icon: fas fa-project-diagram
