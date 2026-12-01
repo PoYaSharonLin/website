@@ -63,15 +63,24 @@ params:
     title: About Me
     icon: fas fa-user
     description: |
-      I received my MBA from National Tsing Hua University, Taiwan, in 2026, and am interested in <mark> natural language understanding </mark>, <mark> multimodal signal processing </mark>, 
-      and <mark> human behavior modeling </mark> — driven by a core question: how do different signals encode meaning?
-      and how can we detect whether the meaning is accurate? My research interests leads me to journeys empassing 
-      semantic analysis, satellite image, and biosignal analysis. 
+      I received my MBA from National Tsing Hua University, Taiwan, in 2026. My research in
+      <mark> behavioral information systems </mark> examines how <mark> message interventions </mark> shape what patients
+      disclose to health apps, measured through <mark> interaction traces </mark> such as cursor movements.
+      Patients filter what they report, whether out of embarrassment or a guess about what matters, and honest
+      disclosure should not depend on an attentive nurse noticing hesitation. I believe health systems should
+      be designed to detect misreporting and respond in real time with a message that prompts full disclosure.
 
-      I am now seeking a PhD position in Information System where I can contribute to the 
-      detection of self-reporting data, 
-      bringing together my background in multimodal signal processing, behavioral trace data, and 
-      applied machine learning. 
+      My training in Foreign Languages and Literature at National Cheng Kung University taught me how wording
+      shapes meaning. For my master's thesis with Prof. Soumya Ray, I ran a randomized 2×2 experiment (N = 291)
+      crossing a hope appeal grounded in Regulatory Focus Theory with a friction-added slider, and built a
+      front-end logger of pixel-level mouse and scroll events. The slider lowered reported diet scores, while the
+      hope appeal left scores unchanged but sped up mouse movement, suggesting that behavior can reveal an
+      intervention's influence even when final answers do not.
+
+      I am now seeking a PhD position in Information Systems. Next, I plan to validate traces such as
+      <mark> initial ponder time </mark> and <mark> direction reversals </mark>, then build and test decision rules
+      that act on them, with limits that keep messages from becoming harmful manipulation. My goal is to build
+      <mark> adaptive health systems </mark> that ask the second question to the right person at the right moment.
 
   experience:
     title: Experiences
