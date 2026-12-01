@@ -72,8 +72,8 @@ params:
     icon: fas fa-user
     description: |
       I received my MBA from National Tsing Hua University, Taiwan, in 2026. My research in
-      <mark> behavioral information systems </mark> examines how <mark> message interventions </mark> shape what patients
-      disclose to health apps, measured through <mark> interaction traces </mark> such as cursor movements.
+      behavioral information systems examines how message interventions shape what patients
+      disclose to health apps, measured through interaction traces such as cursor movements.
       Patients filter what they report, whether out of embarrassment or a guess about what matters, and honest
       disclosure should not depend on an attentive nurse noticing hesitation. I believe health systems should
       be designed to detect misreporting and respond in real time with a message that prompts full disclosure.
@@ -86,9 +86,9 @@ params:
       intervention's influence even when final answers do not.
 
       I am now seeking a PhD position in Information Systems. Next, I plan to validate traces such as
-      <mark> initial ponder time </mark> and <mark> direction reversals </mark>, then build and test decision rules
+      initial ponder time and direction reversals, then build and test decision rules
       that act on them, with limits that keep messages from becoming harmful manipulation. My goal is to build
-      <mark> adaptive health systems </mark> that ask the second question to the right person at the right moment.
+      adaptive health systems that ask the second question to the right person at the right moment.
 
   experience:
     title: Experiences
@@ -98,8 +98,8 @@ params:
         dates: 2022/07 - 2022/08
         company: Hotai Motor
         details: |1-
-          - Improved AI Chatbot model performance from **95\% to 97\%** after implementing the following adjustments
-          - N-gram analysis for the "complaint" category using **Antconc** and applying **Name Entity Recognition**
+          - Improved AI Chatbot model performance from 95\% to 97\% after implementing the following adjustments
+          - N-gram analysis for the "complaint" category using Antconc and applying Name Entity Recognition
           - Added multi-condition complaint detection by retraining customers' requests about the frequent malfunction of components
       # - position: Job Title
       #   dates: 2018 - 2019
@@ -171,7 +171,7 @@ params:
         description: |
           *Status:* Full paper accepted at 2026 SIG Health Pre-ICIS Workshop (Lisbon, Portugal, Dec 2026)
 
-          *Authors:* Edgar Alexander Duron Ramos, Han-Chien Yu, **Po-Ya Lin**, and Soumya Ray
+          *Authors:* Edgar Alexander Duron Ramos, Han-Chien Yu, Po-Ya Lin, and Soumya Ray
 
       - title: Reducing Misreporting of Health Information through Novel Positive Appeals
         url: files/tswim-2026-extended-abstract.pdf
@@ -181,7 +181,7 @@ params:
 
           *Track:* Research Incubator Track
 
-          *Authors:* **Po-Ya Lin**, Edgar Alexander Duron Ramos, and Soumya Ray
+          *Authors:* Po-Ya Lin, Edgar Alexander Duron Ramos, and Soumya Ray
 
       - title: "Hybrid Electric Vehicle Sales Prediction using ANN, ANFIS, and E-Word-of-Mouth"
         # url: "https://drive.google.com/file/d/1kPSxWki2qHDU6GOjUp6GFk7taJx2MCSV/view?usp=sharing"
@@ -195,11 +195,11 @@ params:
 
           Hybrid Electric Vehicles (HEVs) dominate Taiwan's electrified vehicle market starting from 2021, 
           yet most sales forecasting research focuses on traditional statistical model and past sales data, 
-          leaving a gap in understanding whether appling neural network models and <mark> online consumer signals </mark> improves the prediction accuracy in HEV demand. 
+          leaving a gap in understanding whether appling neural network models and online consumer signals improves the prediction accuracy in HEV demand. 
           The researchers trained both classical Artificial Neural Network (ANN) and 
-          an Adaptive Neuro-Fuzzy Inference System (ANFIS) on 16 <mark> macroeconomic </mark> and 
-          <mark> raw material indicators </mark>, then tested whether adding e-WOM data — 
-          <mark> sentiment scores </mark> from the Mobile01 forum and <mark> Google Search Trends </mark> — 
+          an Adaptive Neuro-Fuzzy Inference System (ANFIS) on 16 macroeconomic and 
+          raw material indicators, then tested whether adding e-WOM data — 
+          sentiment scores from the Mobile01 forum and Google Search Trends — 
           improved forecast accuracy, measured by MAPE. Contrary to prior literature, 
           ANFIS performed substantially worse than ANN (82% vs. 24% MAPE), 
           and incorporating e-WOM did not consistently reduce prediction error. 
@@ -230,11 +230,11 @@ params:
               yet most approaches rely on intuition rather than data-driven insight into 
               what specific content patterns actually trigger unsubscribes. 
               The team analyzed EDM (Electronic Direct Mail) campaign data by combining three methods: 
-              <mark> frequency-based context analysis </mark> to identify high-risk subject line patterns, 
-              <mark> a Logistic Regression and XGBoost model </mark> using subscriber attributes (app, email domain, spam complaint history) 
+              frequency-based context analysis to identify high-risk subject line patterns, 
+              a Logistic Regression and XGBoost model using subscriber attributes (app, email domain, spam complaint history) 
               to predict unsubscribe likelihood, and a BERT text classification model to score any new subject line's churn risk before sending.
-              The <mark> context analysis revealed that recurring templates such as "Tips of [Month]," "Tips & Tricks," discount-heavy exclamation-point subject lines, and "New + !" 
-              announcements were disproportionately associated with unsubscribes </mark>, while the XGBoost model achieved 85% accuracy and the BERT model reached 93% F1-score even
+              The context analysis revealed that recurring templates such as "Tips of [Month]," "Tips & Tricks," discount-heavy exclamation-point subject lines, and "New + !" 
+              announcements were disproportionately associated with unsubscribes, while the XGBoost model achieved 85% accuracy and the BERT model reached 93% F1-score even
               when trained on only 20,000 records. Together, these tools give content creators actionable guardrails — 
               both a set of subject line templates to avoid and a real-time scoring system — that could meaningfully reduce unsubscribe rates 
               if integrated into the campaign workflow before emails are sent.
@@ -255,13 +255,13 @@ params:
               making it hard to surface relevant internal resources quickly. 
               BPMia, built during a summer internship under Micron Taiwan's Project Management Office, 
               addresses this by combining three capabilities into a single Streamlit web app: 
-              <mark> interactive wafer production forecasting visualization </mark>, a <mark> Retrieval-Augmented Generation (RAG) agent </mark>
+              interactive wafer production forecasting visualization, a Retrieval-Augmented Generation (RAG) agent
               powered by Google Gemini that answers questions grounded in internal documents, 
-              and a <mark> personal action items tracker </mark>. The result is a unified internal productivity tool that lets 
+              and a personal action items tracker. The result is a unified internal productivity tool that lets 
               business planners query production trends, locate internal portals and 
               resources through natural language, and manage follow-up tasks — all within one interface. 
               While the project is scoped as an intern prototype rather than a production system, 
-              its architecture — <mark> modular pages </mark>, and <mark> document ingestion pipelines </mark> 
+              its architecture — modular pages, and document ingestion pipelines 
               — provides a reusable foundation that future teams could extend with additional data 
               sources or tighter integration into Micron's existing planning infrastructure.
 
@@ -281,16 +281,16 @@ params:
 
               Accurate short-term prediction of satellite cloud imagery is critical for weather forecasting, 
               yet generating reliable future frames from spatiotemporal sequences remains a challenging deep learning problem.
-              The team framed cloud movement as a spatiotemporal sequence prediction task and trained a <mark> ConvLSTM model </mark>— 
-              along with a <mark> Self-Attention-ConvLSTM variant </mark>  — on two distinct datasets from the Himawari-8 satellite: 
+              The team framed cloud movement as a spatiotemporal sequence prediction task and trained a ConvLSTM model— 
+              along with a Self-Attention-ConvLSTM variant  — on two distinct datasets from the Himawari-8 satellite: 
               Japan visible channel images and Taiwan infrared channel images, then systematically compared three loss functions 
               (MSE, MAE, and SSIM) across four evaluation metrics (MSE, MAE, SSIM, and PSNR). ConvLSTM consistently outperformed 
               Self-Attention-ConvLSTM in both visual quality and quantitative metrics, and while all three loss functions 
               successfully captured the general direction of cloud movement in the Japan visible channel dataset, 
-              none dominated across all four evaluations — and the models <mark> struggled more noticeably with the Taiwan infrared channel data </mark>, 
+              none dominated across all four evaluations — and the models struggled more noticeably with the Taiwan infrared channel data, 
               where cloud movement trends were harder to learn. These findings suggest that loss function selection should be matched to 
-              the specific evaluation criterion and image type of interest, and that the added <mark>complexity of self-attention does not 
-              automatically improve spatiotemporal cloud prediction</mark>, pointing to the need for more targeted architectural choices 
+              the specific evaluation criterion and image type of interest, and that the added complexity of self-attention does not 
+              automatically improve spatiotemporal cloud prediction, pointing to the need for more targeted architectural choices 
               depending on the satellite channel and geographic region.
 
           - title: MNISTMindBigData
@@ -304,15 +304,15 @@ params:
               *Summary:*
 
               Classifying EEG signals into digit categories is an open problem in Brain-Computer Interface research — 
-              prior work on the MindBigData dataset has reported accuracies as low as 10–17%, largely due to <mark> high noise, 
-              low signal-to-noise ratio, and insufficient artifact removal </mark>. The project applied a multi-stage preprocessing pipeline 
-              — <mark> bandpass filtering (1–40 Hz), Artifact Subspace Reconstruction (ASR), and Independent Component Analysis (ICA) </mark>
+              prior work on the MindBigData dataset has reported accuracies as low as 10–17%, largely due to high noise, 
+              low signal-to-noise ratio, and insufficient artifact removal. The project applied a multi-stage preprocessing pipeline 
+              — bandpass filtering (1–40 Hz), Artifact Subspace Reconstruction (ASR), and Independent Component Analysis (ICA)
               — to the 64,344-trial MindBigData-EP dataset, then trained both a CNN directly on cleaned EEG signals and an MLP on 
               FFT-derived bandpower features across delta, theta, alpha, and beta bands. The CNN achieved 18.9% accuracy (F1: 0.18) 
               while the MLP reached 12.4% (F1: 0.10), confirming that learning spatial-temporal patterns from cleaned raw signals 
               outperforms handcrafted frequency features, though both remain well above chance (10%) on this notoriously difficult dataset. 
               These results demonstrate that rigorous artifact removal meaningfully improves EEG decoding feasibility, 
-              while pointing to model architecture improvements, <mark> data augmentation, and larger multi-subject datasets </mark>
+              while pointing to model architecture improvements, data augmentation, and larger multi-subject datasets
               as the most promising avenues for pushing classification accuracy further.
 
 
