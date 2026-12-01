@@ -63,7 +63,7 @@ params:
     title: About Me
     icon: fas fa-user
     description: |
-      I am a MBA student from National Tsing Hua University, Taiwan, interested in <mark> natural language understanding </mark>, <mark> multimodal signal processing </mark>, 
+      I received my MBA from National Tsing Hua University, Taiwan, in 2026, and am interested in <mark> natural language understanding </mark>, <mark> multimodal signal processing </mark>, 
       and <mark> human behavior modeling </mark> — driven by a core question: how do different signals encode meaning?
       and how can we detect whether the meaning is accurate? My research interests leads me to journeys empassing 
       semantic analysis, satellite image, and biosignal analysis. 
@@ -77,8 +77,8 @@ params:
     title: Experiences
     icon: fas fa-briefcase
     list:
-      - position: Customer Support AI Chat Intern
-        dates: 2022/07 - 2022/09
+      - position: Customer Service Intern
+        dates: 2022/07 - 2022/08
         company: Hotai Motor
         details: |1-
           - Improved AI Chatbot model performance from **95\% to 97\%** after implementing the following adjustments
@@ -99,26 +99,31 @@ params:
       #   thesis_url: "#"
       - degree: MBA in Technology Management (Information System & Business Analytics Module)
         college: National Tsing Hua University, Taiwan
-        dates: 2024 - Present
+        dates: Sep 2024 - Jul 2026
         logo: https://www.nthu.edu.tw//public/images/about10/cis-1-1.jpg
-        thesis_title: "Reducing Misreporting of Health Information through Novel Positive Appeals. Evidence from Mouse-Tracking Recognition"
+        thesis_title: "Reducing Misreporting of Health Information through Promotion-oriented Hope Appeals"
         thesis_url: "https://drive.google.com/file/d/1YN68gwKjTx50OepMyBC-r7JC6U1TSaex/view"
-        description:
-      - degree: Exchange Student in Department of Technology Management
+        description: |
+          • GPA: 4.06 / 4.30
+
+          • IS-relevant Coursework: Experiment and Causal Inference (A+), Computational Statistics for Data Science (A+), Text Mining (A+)
+      - degree: Exchange Student in Management and Technology, TUM School of Management
         college: Technical University of Munich, Germany
-        dates: Apr - Sept 2023
+        dates: Apr 2023 - Sep 2023
         logo: "https://github.com/iwb.png?size=256"
         description: |
-          • German Scale: 1.3 (3.9/4.0 GPA)
+          • Overall Grade: 1.2 / 5.0 (German scale; 1.0 = highest)
 
-          • Relevant Coursework: Business Analytics (A/A+), Reinforcement Learning (A/A+)
-      - degree: B.A. in Foreign Language and Literature
+          • Funded by the K. T. Li Bilateral Exchange Scholarship (NCKU)
+      - degree: B.A. in Foreign Languages and Literature
         college: National Cheng Kung University, Taiwan
-        dates: 2019 - 2024
+        dates: Sep 2019 - Jan 2024
         logo: https://web.ncku.edu.tw/var/file/0/1000/img/1215/ncku-logo1.jpg
-        thesis_title: "Hybrid Electric Vehicle Sales Prediction: Using ANN, ANFIS, and Electronic Word of Mouth"
         # thesis_url: "https://drive.google.com/file/d/1kPSxWki2qHDU6GOjUp6GFk7taJx2MCSV/view?usp=sharing"
         description: |
+          • GPA: 4.00 / 4.30
+
+          • Quantitative Coursework: Data Mining (A), Data Structures (A), Calculus I (A+), Statistics I & II (A-)
 
   # experience:
   #   title: Experiences
@@ -144,13 +149,22 @@ params:
     title: Research
     icon: fas fa-book
     list:
+      - title: "Designing to Deter Misreporting in mHealth: Fear Appeals and Response Activation Tools"
+        logo: https://www.nthu.edu.tw//public/images/about10/cis-1-1.jpg
+        description: |
+          *Status:* Full paper accepted at 2026 SIG Health Pre-ICIS Workshop (Lisbon, Portugal, Dec 2026)
+
+          *Authors:* Edgar Alexander Duron Ramos, Han-Chien Yu, **Po-Ya Lin**, and Soumya Ray
+
       - title: Reducing Misreporting of Health Information through Novel Positive Appeals
         url: files/tswim-2026-extended-abstract.pdf
         logo: https://www.nthu.edu.tw//public/images/about10/cis-1-1.jpg
         description: |
-          *Status:* TSWIM 2026 Accepted 
+          *Status:* Research-in-progress from my master's thesis, presented at the Taiwan Summer Workshop on Information Management (TSWIM) 2026
 
           *Track:* Research Incubator Track
+
+          *Authors:* **Po-Ya Lin**, Edgar Alexander Duron Ramos, and Soumya Ray
 
       - title: "Hybrid Electric Vehicle Sales Prediction using ANN, ANFIS, and E-Word-of-Mouth"
         # url: "https://drive.google.com/file/d/1kPSxWki2qHDU6GOjUp6GFk7taJx2MCSV/view?usp=sharing"
