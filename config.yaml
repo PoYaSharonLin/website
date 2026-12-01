@@ -2,6 +2,14 @@ baseURL: https://poyasharonlin.github.io/website/
 languageCode: en-us
 build:
   writeStats: true
+# Projects page is hidden: remove project.md from excludeFiles (and uncomment the nav link
+# in layouts/partials/header.html) to restore it.
+module:
+  mounts:
+    - source: content
+      target: content
+      excludeFiles:
+        - project.md
 markup:
   goldmark:
     renderer:
