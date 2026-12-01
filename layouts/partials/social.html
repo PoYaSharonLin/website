@@ -1,7 +1,7 @@
 <div class="mb-6 flex flex-wrap justify-center gap-3">
   {{ range.Site.Params.social.list }}
   <div class="group">
-    <a href="{{ .url }}" class="social-link block" title="{{ .title }}">
+    <a href="{{ .url }}" class="social-link block" target="_blank" rel="noopener noreferrer" title="{{ .title }}">
       <i class="text-xl {{ .icon }}"></i>
     </a>
   </div>

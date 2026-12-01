@@ -1,0 +1,5 @@
+{{- /* Open external links and files (e.g. PDFs) from Markdown in a new tab; keep in-site page links in the same tab */ -}}
+{{- $u := urls.Parse .Destination -}}
+{{- $newTab := or $u.IsAbs (strings.HasSuffix (lower $u.Path) ".pdf") -}}
+<a href="{{ .Destination | safeURL }}"{{ with .Title }} title="{{ . }}"{{ end }}{{ if $newTab }} target="_blank" rel="noopener noreferrer"{{ end }}>{{ .Text | safeHTML }}</a>
+{{- /* chomp trailing newline */ -}}
