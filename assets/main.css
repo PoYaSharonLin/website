@@ -270,3 +270,11 @@
   width: 100%;
   left: 0;
 }
+
+/* Let wide display equations scroll sideways on small screens instead of overflowing the page */
+.katex:has(> math[display="block"]) {
+  display: block;
+  overflow-x: auto;
+  overflow-y: hidden;
+  max-width: 100%;
+}

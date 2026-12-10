@@ -1,0 +1,11 @@
+{{- /* Render LaTeX to HTML with KaTeX at build time. If KaTeX cannot render an expression, show it as plain text (and warn) instead of failing the build */ -}}
+{{- $opts := dict "displayMode" (eq .Type "block") "throwOnError" false -}}
+{{- with try (transform.ToMath .Inner $opts) -}}
+  {{- with .Err -}}
+    {{- warnf "Math could not be rendered in %s: %s" $.Page.File.Path . -}}
+    <code class="katex-error">{{ $.Inner }}</code>
+  {{- else -}}
+    {{- .Value -}}
+  {{- end -}}
+{{- end -}}
+{{- .Page.Store.Set "hasMath" true -}}

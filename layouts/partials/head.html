@@ -17,6 +17,15 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap"
   />
 
+  {{- $noop := .WordCount }}{{/* render content first so the hasMath flag is set */}}
+  {{- if .Store.Get "hasMath" }}
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css"
+    crossorigin="anonymous"
+  />
+  {{- end }}
+
   {{ $css := resources.Get "main.css" | postCSS }}
   {{ if hugo.IsProduction }}
     {{ $css = $css | minify | fingerprint | resources.PostProcess }}

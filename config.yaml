@@ -14,6 +14,18 @@ markup:
   goldmark:
     renderer:
       unsafe: true
+    # Keep LaTeX math away from the Markdown parser; rendered with KaTeX in
+    # layouts/_default/_markup/render-passthrough.html
+    extensions:
+      passthrough:
+        enable: true
+        delimiters:
+          block:
+            - ['\[', '\]']
+            - ['$$', '$$']
+          inline:
+            - ['\(', '\)']
+            - ['$', '$']
 params:
   title: PoYaSharon Lin
   author: PoYaSharon Lin
