@@ -9,7 +9,7 @@ draft: false
 
 # Materials Reading Sequence 
 
-This blog is a reflection on taking the course Experiments and Causal Inference taught by Jaewon Yoo. The readings are the ones Prof. Yoo suggested. The blog focuses on putting the formulas together to build a proper understanding. There are three main materials in this course: *The Effect* by Nick Huntington-Klein, *Mostly Harmless Econometrics* by Angrist and Pischke, and *Causal Inference for Statistics, Social, and Biomedical Sciences* by Imbens and Rubin. 
+This blog is a reflection on the course Experiments and Causal Inference, taught by Prof. Jaewon Yoo, and the readings are the ones Prof. Yoo suggested. It focuses on putting the formulas together to build a solid understanding. There are three main materials in this course: *The Effect* by Nick Huntington-Klein, *Mostly Harmless Econometrics* by Angrist and Pischke, and *Causal Inference for Statistics, Social, and Biomedical Sciences* by Imbens and Rubin. 
 
 For first-timers, I recommend reading *The Effect* as the main reference and reading the other two when you need more context. *The Effect* is written in a more casual and intuitive way, with daily-life examples. This will help you prepare for concepts such as the potential outcomes framework and counterfactuals, which might be an unfamiliar way of thinking. 
 
