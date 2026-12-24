@@ -3,7 +3,7 @@ title: "Causal Inference Chapter 2: A whole new world, a new fantastic point of 
 date: 2026-12-01
 tags: ["stats", "causal-inference"]
 categories: ["research"]
-description: "This blog is a reflection on taking the course Experiments and Causal Inference taught by Jaewon Yoo. The materials are the suggested readings provided by Prof. Yoo. The blog focuses on putting the formulas together to build a proper understanding."
+description: "This blog is a reflection on the course Experiments and Causal Inference, taught by Prof. Jaewon Yoo, and the readings are the ones Prof. Yoo suggested. It focuses on putting the formulas together to build a solid understanding."
 draft: false
 ---
 
@@ -13,7 +13,7 @@ This blog is a reflection on the course Experiments and Causal Inference, taught
 
 For first-timers, I recommend reading *The Effect* as the main reference and reading the other two when you need more context. *The Effect* is written in a more casual and intuitive way, with daily-life examples. This will help you prepare for concepts such as the potential outcomes framework and counterfactuals, which might be an unfamiliar way of thinking. 
 
-This time, I will go through the readings starting from *Mostly Harmless Econometrics* by Angrist and Pischke, mostly because of how it arranges its content, moving from random assignment to panel data. The content in these blogs is mainly meant to show the complete derivations, so that we can understand how the formulas develop and how they connect with the intuitive understanding. 
+This time, I will go through the readings starting from *Mostly Harmless Econometrics* by Angrist and Pischke, mostly because of how it arranges its content, moving from random assignment through regression and instrumental variables to panel data methods and beyond. The content in these blogs is mainly meant to show the complete derivations, so that we can understand how the formulas develop and how they connect with the intuitive understanding. 
 
 
 # Chapter 2: The Experimental Ideal 
@@ -21,7 +21,7 @@ Chapter 1 is more philosophical and would be a great reference for people who ar
 
 
 ## 2.1 Selection Problem 
-For a causal relationship to be established, we need to know the difference between the outcome after treatment and the outcome without treatment for the same individual, which is $Y_{1i} - Y_{0i}$, written as formula 1. However, in the real world, we can only infer causal effects from the observed data, which consists of the baseline outcome + the treatment effect, written as formula 2. The baseline outcome can be thought of as what would naturally happen, such as the effect of age on height. 
+For a causal relationship to be established, we need to know the difference between the outcome with treatment and the outcome without treatment for the same individual, which is $Y_{1i} - Y_{0i}$, written as formula 1. However, in the real world, we can only infer causal effects from the observed data, which consists of the baseline outcome + the treatment effect, written as formula 2. The baseline outcome can be thought of as what would happen to the individual without treatment, such as the health a patient would have had without going to the hospital. 
 
 Formula 1: Causal effect at the individual level
 $$
@@ -61,7 +61,7 @@ $$
 \end{aligned}
 $$
 
-Although Angrist and Pischke do not explicitly explain why the second part is called selection bias, we can infer it from the hospital example that they provide. In the example, the authors mention "Because the sick are more likely than the healthy to seek treatment, those who were hospitalized have worse $Y_{0i}$, making selection bias negative in this example". The quote implies that one's baseline affects one's selection of treatment, which might be the reason why the second part is called selection bias. 
+Angrist and Pischke name the second part selection bias without dwelling on the term, but the hospital example they provide shows why the name fits. In the example, the authors mention "Because the sick are more likely than the healthy to seek treatment, those who were hospitalized have worse $Y_{0i}$'s, making selection bias negative in this example". The quote implies that one's baseline affects one's selection of treatment, which might be the reason why the second part is called selection bias. 
 
 ### 2.1 Summary 
 In short, in this section, formula 1 defines the causal effect at the individual level, and formula 2 shows that the observed outcome can be defined as causal effect + baseline outcome. Then we move from the individual level to the population level. We use formula 2 to rewrite the observed outcome at the population level, which is formula 3. However, we can't calculate the causal effect for the same group just by substitution. Therefore, we need to add and subtract $E[Y_{0i} \mid D_i = 1]$. Formula 4 shows how the observed outcome at the population level can also be defined as causal effect + baseline outcome difference (selection bias, as it is called in *Mostly Harmless Econometrics*).
@@ -88,25 +88,34 @@ But how is $E[Y_{0i} \mid D_i = 1] = E[Y_{0i} \mid D_i = 0]$ related to random a
 
 The reverse does not hold: equal averages do not imply full independence. Zero selection bias only requires step 3, but random assignment is the most direct way to guarantee it. 
 
+Independence also buys us one more step. Because $Y_{1i}$ is independent of $D_i$ as well, the effect on the treated equals the average treatment effect for the whole population:
+
+Formula 5.1: Under random assignment, the effect on the treated equals the average treatment effect
+$$
+E[Y_{1i} \mid D_i = 1] - E[Y_{0i} \mid D_i = 1] = E[Y_{1i} - Y_{0i} \mid D_i = 1] = E[Y_{1i} - Y_{0i}]
+$$
+
+This is arguably the main payoff of random assignment: the simple difference in group averages tells us the causal effect not just for those who happened to be treated, but for a randomly chosen individual from the population. 
+
 ### 2.2 Summary 
-In the previous section, we derived the selection bias term, and in this section we showed that selection bias equals zero when the average no-treatment potential outcome $Y_{0i}$ is the same for the treated and the untreated. Random assignment guarantees this by making the potential outcomes independent of treatment $D_i$ (independence is sufficient, though not strictly required). In plain words, whether a participant receives the treatment is unrelated to their potential outcomes, which makes the groups' baselines the same on average, so any difference measured afterwards can be attributed to the treatment itself. 
+In the previous section, we derived the selection bias term, and in this section we showed that selection bias equals zero when the average no-treatment potential outcome $Y_{0i}$ is the same for the treated and the untreated. Random assignment guarantees this by making the potential outcomes independent of treatment $D_i$ (independence is sufficient, though not strictly required). In plain words, whether a participant receives the treatment is unrelated to their potential outcomes, which makes the groups' baselines the same on average, so any difference measured afterwards can be attributed to the treatment itself. On top of that, the effect on the treated then equals the population average treatment effect (formula 5.1). 
 
 
 ## 2.3 Regression Analysis 
-The way I personally think about how the regression model is formulated is to see the formula as another form that represents baseline outcome + treatment effect + something that makes zero adding possible. 
+The way I personally think about how the regression model is formulated is to see the formula as another form that represents baseline outcome + treatment effect + something that makes zero adding possible. Following the textbook, we first assume that the treatment effect is the same for everyone, $Y_{1i} - Y_{0i} = \rho$, a constant. Without this assumption, $Y_{1i} - Y_{0i}$ would differ across individuals and could not be a single coefficient. 
 
 Formula 6: Regression model derivation
 $$
 \begin{aligned}
 &\text{start from formula 2:} \\
 &Y_i = Y_{0i} + (Y_{1i} - Y_{0i})\,D_i \\
-&\text{add and subtract } E(Y_{0i}) \text{ on the right-hand side:} \\
+&\text{assume a constant effect } Y_{1i} - Y_{0i} = \rho \text{, then add and subtract } E(Y_{0i}) \text{ on the right-hand side:} \\
 &Y_i = \underbrace{E(Y_{0i})}_{\alpha} + \underbrace{(Y_{1i} - Y_{0i})}_{\rho}\,D_i + \underbrace{Y_{0i} - E(Y_{0i})}_{\eta_i}
 \end{aligned}
 $$
 The most familiar form of a regression line is $y = ax + b$, and if we think of the regression model at the individual level, we get $y_i = ax_i + b + e_i$. The former is the average line across all samples, whereas the latter represents an individual data point on the chart. 
 
-The regression model $y_i = b + ax_i + e_i$ can thus be seen as $Y_i = \alpha + \rho\,D_i + \eta_i$, where $\alpha$ represents the expected value of the baseline outcome $E(Y_{0i})$, $\rho$ is the treatment effect $Y_{1i} - Y_{0i}$, which the short regression assumes is the same for every individual (a constant treatment effect), and $\eta_i$ indicates the deviation of observation $i$ from the average, $Y_{0i} - E(Y_{0i})$. Formula 2.3.1 on page 17 of *Mostly Harmless Econometrics* illustrates the derivation. It is called the short regression because it is compared with a "longer" version, which includes more characteristics in statistical terms, or more features in machine learning terms. 
+The regression model $y_i = b + ax_i + e_i$ can thus be seen as $Y_i = \alpha + \rho\,D_i + \eta_i$, where $\alpha$ represents the expected value of the baseline outcome $E(Y_{0i})$, $\rho$ is the treatment effect $Y_{1i} - Y_{0i}$, which, as assumed above, is the same for every individual (a constant treatment effect), and $\eta_i$ indicates the deviation of observation $i$ from the average, $Y_{0i} - E(Y_{0i})$. Formula 2.3.1 on page 17 of *Mostly Harmless Econometrics* illustrates the derivation. Angrist and Pischke call it the short regression later in section 2.3, because it is compared with a "longer" version, which includes more covariates (or controls) in statistical terms, or more features in machine learning terms. 
 
 Formula 7: Short regression model written with symbols 
 $$
@@ -139,9 +148,9 @@ $$
 
 According to formula 9, we now know that the leftover term can be expressed as $E[Y_{0i} \mid D_i = 1] - E[Y_{0i} \mid D_i = 0]$, which is exactly the selection bias mentioned in formula 4. The textbook states that *"Thus, selection bias amounts to correlation between the regression error term, $\eta_i$, and the regressor, $D_i$."* In plain words, selection bias shows up as a correlation between $\eta_i$ and $D_i$, and it keeps the sign of that correlation: if people with worse baselines are more likely to be treated, the correlation is negative and so is the selection bias, as in the hospital example. If selection bias equals zero, it means that knowing $D_i$ tells us nothing about the average of $\eta_i$ (they are uncorrelated), although $D_i$ could still be related to other features of $\eta_i$, such as its spread. 
 
-The following sentence, *"Since this correlation reflects the difference in (no-treatment) potential outcomes between those who get treated and those who don't"*, connects the potential outcomes framework with the correlation. That means the correlation between $\eta_i$ and $D_i$ can be interpreted as selection bias: how the treated would have done without treatment compared with how the untreated did. 
+The textbook then notes that, since $E[\eta_i \mid D_i = 1] - E[\eta_i \mid D_i = 0] = E[Y_{0i} \mid D_i = 1] - E[Y_{0i} \mid D_i = 0]$ (our formula 9), *"this correlation reflects the difference in (no-treatment) potential outcomes between those who get treated and those who don't"*. This sentence connects the potential outcomes framework with the correlation. That means the correlation between $\eta_i$ and $D_i$ can be interpreted as selection bias: how the treated would have done without treatment compared with how the untreated did. 
 
-In section 2.3, we encounter another form of the formula: the long regression. The long regression looks familiar to anyone who has trained an ML model, where adding features is the usual way to improve predictive power. Here, however, the purpose of adding controls is different: it is to remove selection bias, not to improve prediction. If treatment is as good as randomly assigned once we condition on the controls $X_i$, then $\rho$ in the long regression can again be interpreted as a causal effect. A model can predict well and still give a biased $\rho$. Here, $X_i'\gamma$ represents the feature set and is shorthand for $\gamma_1 X_{1i} + \gamma_2 X_{2i} + \dots$, with one coefficient for each control.
+In section 2.3, we encounter another form of the formula: the long regression. The long regression looks familiar to anyone who has trained an ML model, where adding features is the usual way to improve predictive power. In the context of an experiment, Angrist and Pischke give two reasons for adding controls. First, precision: if $D_i$ is randomly assigned, covariates are uncorrelated with it, so including them barely changes the estimate of $\rho$ (the long-regression estimate will be close to the short-regression one), but they explain part of the variation in $Y_i$, which shrinks the residual variance and makes the estimate of $\rho$ more precise (smaller standard errors). Second, conditional randomization: in the STAR experiment, students were randomly assigned to classes within schools, so school effects need to be controlled for. Using controls to remove selection bias when treatment is not randomly assigned, that is, when treatment is only as good as randomly assigned once we condition on $X_i$, is the topic of chapter 3. Either way, the goal is a credible estimate of $\rho$, not prediction for its own sake: a model can predict well and still give a biased $\rho$. Here, $X_i'\gamma$ represents the feature set and is shorthand for $\gamma_1 X_{1i} + \gamma_2 X_{2i} + \dots$, with one coefficient for each control.
 
 Formula 10: Long regression 
 $$
@@ -149,5 +158,5 @@ Y_i = \alpha + \rho\,D_i + X_i'\gamma + \eta_i
 $$
 
 ### 2.3 Summary
-In this section, we showed that regression models can be used to explain the treatment effect and selection bias. In formula 6, we built a model that captures the slope and the error term using the potential outcomes framework. In formula 7, we represented the short regression formula with symbols. With the regression model in hand, we showed how the slope can be seen as the treatment effect in formula 8 and how selection bias is the difference in the error term's average between the treated and the untreated (equivalently, its correlation with the treatment) in formula 9. In formula 10, we added controls to the regression model to form a long regression, which aims to remove selection bias. Why bother spending time and effort elaborating the connection between potential outcomes and the regression model? First, this is vital because regression has been broadly used in descriptive analysis, and the connection shown here tells us when a regression coefficient can be read as a causal effect rather than only a correlation: when selection bias is zero, through random assignment or through conditioning on the right controls. Second, this makes regression useful for estimating treatment effects when random assignment is not possible. 
+In this section, we showed that regression models can be used to explain the treatment effect and selection bias. In formula 6, we built a model that captures the slope and the error term using the potential outcomes framework. In formula 7, we represented the short regression formula with symbols. With the regression model in hand, we showed how the slope can be seen as the treatment effect in formula 8 and how selection bias is the difference in the error term's average between the treated and the untreated (equivalently, its correlation with the treatment) in formula 9. In formula 10, we added controls to the regression model to form a long regression, which in an experiment mainly improves precision and accounts for randomization within groups (and, as chapter 3 will show, can remove selection bias when treatment is not randomly assigned). Why bother spending time and effort elaborating the connection between potential outcomes and the regression model? First, this is vital because regression has been broadly used in descriptive analysis, and the connection shown here tells us when a regression coefficient can be read as a causal effect rather than only a correlation: when selection bias is zero, through random assignment or through conditioning on the right controls. Second, this makes regression useful for estimating treatment effects when random assignment is not possible. 
 
