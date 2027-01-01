@@ -1,5 +1,5 @@
 ---
-title: "Causal Inference Chapter 3: Making Regression Make Sense"
+title: "Mostly Harmless Econometrics Chapter 3: Making Regression Make Sense"
 date: 2026-12-16
 tags: ["stats", "causal-inference"]
 categories: ["research"]

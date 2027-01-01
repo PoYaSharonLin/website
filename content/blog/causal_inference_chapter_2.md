@@ -1,5 +1,5 @@
 ---
-title: "Causal Inference Chapter 2: A whole new world, a new fantastic point of view"
+title: "Mostly Harmless Econometrics Chapter 2: A whole new world, a new fantastic point of view"
 date: 2026-12-01
 tags: ["stats", "causal-inference"]
 categories: ["research"]
