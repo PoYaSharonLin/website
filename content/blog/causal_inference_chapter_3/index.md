@@ -4,7 +4,7 @@ date: 2026-12-16
 tags: ["stats", "causal-inference"]
 categories: ["research"]
 description: "Notes on chapter 3 of Mostly Harmless Econometrics, part of a series reflecting on the course Experiments and Causal Inference taught by Prof. Jaewon Yoo."
-draft: true
+draft: false
 ---
 
 This post continues the series on the course Experiments and Causal Inference, taught by Prof. Jaewon Yoo. See [Chapter 2](../causal_inference_chapter_2/) for the reading sequence and the experimental ideal.
