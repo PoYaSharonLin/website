@@ -24,11 +24,13 @@ Chapter 1 is more philosophical and would be a great reference for people who ar
 For a causal relationship to be established, we need to know the difference between the outcome with treatment and the outcome without treatment for the same individual, which is $Y_{1i} - Y_{0i}$, written as formula 1. However, in the real world, we can only infer causal effects from the observed data, which consists of the baseline outcome + the treatment effect, written as formula 2. The baseline outcome can be thought of as what would happen to the individual without treatment, such as the health a patient would have had without going to the hospital. 
 
 Formula 1: Causal effect at the individual level
+
 $$
 Y_{1i} - Y_{0i}
 $$
 
 Formula 2: Observed outcome at the individual level
+
 $$
 \begin{aligned}
 &Y_i = Y_{0i} + (Y_{1i} - Y_{0i})\,D_i \qquad \text{where } D_i \in \{0, 1\} \text{ is the treatment indicator} \\
@@ -40,6 +42,7 @@ $$
 Now, according to formula 2, we can take the expectation of the observed outcome at the population level, which is written as formula 3. However, as we rewrite the formula, we can see that we can't calculate the causal effect at the population level for the same group, $D_i = 1$ and $D_i = 0$. 
 
 Formula 3: Observed outcome at the population level
+
 $$
 \begin{aligned}
 &E[Y_i \mid D_i = 1] - E[Y_i \mid D_i = 0] \\
@@ -53,6 +56,7 @@ To calculate the causal effect for the same group, let's address the first term 
 Formula 4 now consists of two parts. The first part is the average causal effect for the treated group ($D_i = 1$). The second part is the difference between the baseline outcomes for $D_i = 1$ and $D_i = 0$. In *Mostly Harmless Econometrics*, the second part is called selection bias. 
 
 Formula 4: Observed difference in averages = effect on the treated + selection bias 
+
 $$
 \begin{aligned}
 &E[Y_{1i} \mid D_i = 1] - E[Y_{0i} \mid D_i = 0] \\
@@ -72,6 +76,7 @@ Random assignment is widely used even without knowledge of causal inference. For
 According to formula 4, the second part is the selection bias. If we can make the second part equal to zero, then we can calculate the causal effect for the same group without any bias. That means we need to make $E[Y_{0i} \mid D_i = 1] = E[Y_{0i} \mid D_i = 0]$. In other words, the baseline outcomes for the treatment group and the control group should be equal.
 
 Formula 5: Selection bias equals zero 
+
 $$
 \begin{aligned}
 &E[Y_{1i} \mid D_i = 1] - E[Y_{0i} \mid D_i = 1] + E[Y_{0i} \mid D_i = 1] - E[Y_{0i} \mid D_i = 0] && \text{(formula 4)} \\
@@ -91,6 +96,7 @@ The reverse does not hold: equal averages do not imply full independence. Zero s
 Independence also buys us one more step. Because $Y_{1i}$ is independent of $D_i$ as well, the effect on the treated equals the average treatment effect for the whole population:
 
 Formula 5.1: Under random assignment, the effect on the treated equals the average treatment effect
+
 $$
 E[Y_{1i} \mid D_i = 1] - E[Y_{0i} \mid D_i = 1] = E[Y_{1i} - Y_{0i} \mid D_i = 1] = E[Y_{1i} - Y_{0i}]
 $$
@@ -105,6 +111,7 @@ In the previous section, we derived the selection bias term, and in this section
 The way I personally think about how the regression model is formulated is to see the formula as another form that represents baseline outcome + treatment effect + something that makes zero adding possible. Following the textbook, we first assume that the treatment effect is the same for everyone, $Y_{1i} - Y_{0i} = \rho$, a constant. Without this assumption, $Y_{1i} - Y_{0i}$ would differ across individuals and could not be a single coefficient. 
 
 Formula 6: Regression model derivation
+
 $$
 \begin{aligned}
 &\text{start from formula 2:} \\
@@ -113,11 +120,13 @@ $$
 &Y_i = \underbrace{E(Y_{0i})}_{\alpha} + \underbrace{(Y_{1i} - Y_{0i})}_{\rho}\,D_i + \underbrace{Y_{0i} - E(Y_{0i})}_{\eta_i}
 \end{aligned}
 $$
+
 The most familiar form of a regression line is $y = ax + b$, and if we think of the regression model at the individual level, we get $y_i = ax_i + b + e_i$. The former is the average line across all samples, whereas the latter represents an individual data point on the chart. 
 
 The regression model $y_i = b + ax_i + e_i$ can thus be seen as $Y_i = \alpha + \rho\,D_i + \eta_i$, where $\alpha$ represents the expected value of the baseline outcome $E(Y_{0i})$, $\rho$ is the treatment effect $Y_{1i} - Y_{0i}$, which, as assumed above, is the same for every individual (a constant treatment effect), and $\eta_i$ indicates the deviation of observation $i$ from the average, $Y_{0i} - E(Y_{0i})$. Formula 2.3.1 on page 17 of *Mostly Harmless Econometrics* illustrates the derivation. Angrist and Pischke call it the short regression later in section 2.3, because it is compared with a "longer" version, which includes more covariates (or controls) in statistical terms, or more features in machine learning terms. 
 
 Formula 7: Short regression model written with symbols 
+
 $$
 Y_i = \alpha + \rho\,D_i + \eta_i
 $$
@@ -125,6 +134,7 @@ $$
 Now, let's derive the treatment effect from formula 7 by treating the treatment effect as the difference between the treated and the untreated. According to the derivation, the treatment effect can thus be separated out as the symbol $\rho$. 
 
 Formula 8: Treatment effect using the regression model
+
 $$
 \begin{aligned}
 &E[Y_i \mid D_i = 1] - E[Y_i \mid D_i = 0] \\
@@ -132,9 +142,11 @@ $$
 &= \rho + \big(E[\eta_i \mid D_i = 1] - E[\eta_i \mid D_i = 0]\big)
 \end{aligned}
 $$
+
 This leaves us with $E[\eta_i \mid D_i = 1] - E[\eta_i \mid D_i = 0]$. To explain the leftover term intuitively, we replace $\eta_i$ with $Y_{0i} - E(Y_{0i})$. Since $E(Y_{0i})$ is a constant, conditioning on $D_i$ leaves it unchanged. 
 
 Formula 9: Selection bias from the regression model and the potential outcome model
+
 $$
 \begin{aligned}
 E[\eta_i \mid D_i = 1] &= E[Y_{0i} \mid D_i = 1] - E\big[E(Y_{0i}) \mid D_i = 1\big] \\
@@ -153,6 +165,7 @@ The textbook then notes that, since $E[\eta_i \mid D_i = 1] - E[\eta_i \mid D_i 
 In section 2.3, we encounter another form of the formula: the long regression. The long regression looks familiar to anyone who has trained an ML model, where adding features is the usual way to improve predictive power. In the context of an experiment, Angrist and Pischke give two reasons for adding controls. First, precision: if $D_i$ is randomly assigned, covariates are uncorrelated with it, so including them barely changes the estimate of $\rho$ (the long-regression estimate will be close to the short-regression one), but they explain part of the variation in $Y_i$, which shrinks the residual variance and makes the estimate of $\rho$ more precise (smaller standard errors). Second, conditional randomization: in the STAR experiment, students were randomly assigned to classes within schools, so school effects need to be controlled for. Using controls to remove selection bias when treatment is not randomly assigned, that is, when treatment is only as good as randomly assigned once we condition on $X_i$, is the topic of chapter 3. Either way, the goal is a credible estimate of $\rho$, not prediction for its own sake: a model can predict well and still give a biased $\rho$. Here, $X_i'\gamma$ represents the feature set and is shorthand for $\gamma_1 X_{1i} + \gamma_2 X_{2i} + \dots$, with one coefficient for each control.
 
 Formula 10: Long regression 
+
 $$
 Y_i = \alpha + \rho\,D_i + X_i'\gamma + \eta_i
 $$
