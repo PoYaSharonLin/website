@@ -8,7 +8,7 @@ npm run check
 
 - **Errors** in a published post make the check fail. In a draft they are only reported.
 - **Warnings** never make the check fail.
-- Rules marked **(auto)** are checked by the script. The rest need a reader.
+- Rules marked **(auto)** are checked by the script. The rest are checked by Claude with `/check-post`.
 
 ## Math
 

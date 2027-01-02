@@ -2,6 +2,7 @@
 //
 //   npm run check                          all marked posts
 //   npm run check -- content/blog/x.md     only the posts given
+//   npm run check -- --strict              errors in drafts also fail
 //
 // Errors in a published post make the command fail. Errors in a draft and all
 // warnings are only reported. The rules are explained in checks/style-guide.md.
@@ -10,10 +11,7 @@ import { execFileSync, spawnSync } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
-
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const SERIES = "mhe";
+import { IMAGE, ROOT, SERIES, findPosts } from "./posts.mjs";
 
 // ---------------------------------------------------------------- rules
 
@@ -41,7 +39,6 @@ const PLACEHOLDER_ALT = /^\s*(alt text|image|picture|screenshot|figure|todo)?\s*
 const blank = (text) => text.replace(/[^\n]/g, " ");
 const lineAt = (text, index) => text.slice(0, index).split("\n").length;
 const MATH = /\$\$[\s\S]*?\$\$|(?<!\\)\$[^$\n]+?\$/g;
-const IMAGE = /!\[((?:[^\[\]]|\[[^\]]*\])*)\]\(([^)\s]+)[^)]*\)/g;
 
 function splitPost(source) {
   const noFrontMatter = source.replace(/^---\r?\n[\s\S]*?\r?\n---/, blank);
@@ -64,32 +61,7 @@ const decode = (html) =>
     .replace(/&amp;/g, "&")
     .replace(/&[a-z]+;/gi, " ");
 
-// ---------------------------------------------------------------- posts
-
-function frontMatter(source) {
-  const block = source.match(/^---\r?\n([\s\S]*?)\r?\n---/)?.[1] ?? "";
-  const field = (name) =>
-    block.match(new RegExp(`^${name}:\\s*["']?([^"'#\\n]*?)["']?\\s*(?:#.*)?$`, "m"))?.[1];
-  return { checks: field("checks"), draft: field("draft") === "true" };
-}
-
-function findPosts(onlyThese) {
-  const marked = fs
-    .readdirSync(path.join(ROOT, "content"), { recursive: true })
-    .filter((file) => file.endsWith(".md"))
-    .map((file) => path.posix.join("content", file.split(path.sep).join("/")))
-    .map((file) => {
-      const source = fs.readFileSync(path.join(ROOT, file), "utf8");
-      return { file, source, ...frontMatter(source), findings: [] };
-    })
-    .filter((post) => post.checks === SERIES);
-  if (!onlyThese.length) return marked;
-
-  const wanted = onlyThese.map((file) => path.relative(ROOT, path.resolve(file)).split(path.sep).join("/"));
-  const unknown = wanted.filter((file) => !marked.some((post) => post.file === file));
-  if (unknown.length) throw new Error(`Not a post marked "checks: ${SERIES}": ${unknown.join(", ")}`);
-  return marked.filter((post) => wanted.includes(post.file));
-}
+// ---------------------------------------------------------------- findings
 
 function report(post, level, line, check, message) {
   const repeated = post.findings.some((f) => f.line === line && f.check === check && f.message === message);
@@ -255,7 +227,9 @@ async function checkGrammar(posts) {
 // ---------------------------------------------------------------- run
 
 async function main() {
-  const posts = findPosts(process.argv.slice(2));
+  const args = process.argv.slice(2);
+  const strict = args.includes("--strict");
+  const posts = findPosts(args.filter((arg) => arg !== "--strict"));
   if (!posts.length) return console.log(`No posts are marked "checks: ${SERIES}".`);
   for (const post of posts) post.parts = splitPost(post.source);
 
@@ -277,12 +251,12 @@ async function main() {
   let blocking = 0;
   for (const post of posts) {
     const count = (level) => post.findings.filter((f) => f.level === level).length;
-    if (!post.draft) blocking += count("error");
+    if (strict || !post.draft) blocking += count("error");
     console.log(`\n${post.file} (${post.draft ? "draft" : "published"}): ${plural(count("error"), "error")}, ${plural(count("warning"), "warning")}`);
     for (const f of post.findings.sort((a, b) => a.line - b.line))
       console.log(`  line ${String(f.line).padEnd(4)} ${f.level.padEnd(7)} ${f.check.padEnd(8)} ${f.message}`);
   }
-  console.log(blocking ? `\nFAILED: fix the errors in published posts before you push.` : `\nPASSED`);
+  console.log(blocking ? `\nFAILED: fix the errors${strict ? "" : " in published posts"} before you push.` : `\nPASSED`);
   process.exitCode = blocking ? 1 : 0;
 }
 

@@ -11,3 +11,5 @@ hugo_stats.json
 static/files_rootold/
 public/files_rootold/
 
+# Where the textbook PDF is on this computer
+checks/local.json
