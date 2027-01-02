@@ -9,6 +9,7 @@ npm run check
 - **Errors** in a published post make the check fail. In a draft they are only reported.
 - **Warnings** never make the check fail.
 - **Every `git push`** runs these checks on the commits being pushed. It is blocked if a published post has errors or has changed since its last `/check-post` review. Drafts never block a push.
+- **Every deploy** runs these checks again on GitHub, in case the hook was skipped. It does not look at the reviews.
 - Rules marked **(auto)** are checked by the script. The rest are checked by Claude with `/check-post`.
 
 ## Math

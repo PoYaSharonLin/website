@@ -39,7 +39,7 @@ Posts with `checks: mhe` in their front matter are tested before every `git push
 - fails the automatic checks (`npm run check`), or
 - has changed since its last review with `/check-post` in Claude Code.
 
-Drafts only get a warning. Run `npm install` once after cloning to turn this on. To skip it in an emergency, use `git push --no-verify`. The rules are in `checks/style-guide.md`.
+Drafts only get a warning. Run `npm install` once after cloning to turn this on. To skip it in an emergency, use `git push --no-verify`. GitHub still runs the automatic checks before each deploy, and the live site stays as it was if they fail. The rules are in `checks/style-guide.md`.
 
 ---
 
