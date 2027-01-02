@@ -1,0 +1,21 @@
+{
+  "content/blog/causal_inference_chapter_2.md": {
+    "reviewed": "2027-01-02",
+    "fingerprint": "cb8b90492979",
+    "dismissed": [],
+    "images": {},
+    "blocks": "30e221a92e9d e52d335cd04e 4ac1a0867b14 f1b0970d3c33 cae4401228f7 a356bc971b09 a9918cf3d1ee 308ce290fbe1 f192d740cbc4 2cd6cd8fbbe1 980a9424deb3 c112df6c73f6 d9fca34da4c8 dddd43ab3242 6bbab53dbd3c 9a80e67675d7 ec86dc932454 067d89e84659 ffc4acad4270 ce4dfb8de271 e9f1e4fcbc15 60be84071331 69aff3a3a8da 12dcb78d8cb8 c12bd91ba77d c9bfbaa90cfa f60b43961109 3167909e4acb 0a34a368cce8 de02f71024b9 19699c6b6aae af654adb12ec b8ec346d26e8 1b63d4ffaccd ed2a45acf35e 5be30a88bf13 c96aa8049f5f 34f702d0c4f1 6da7a269e4d5 809ba293f82f ee67c91d5136 5a288b364317 be32274ef44e b07b8e1cf395 0f9fe18b5011 b626690eba8a 9f94e26fa939 01ccabb3fed1 1f50b49e1281 10993f3de82e e25c6d6e35ba"
+  },
+  "content/blog/causal_inference_chapter_3/index.md": {
+    "reviewed": "2027-01-02",
+    "fingerprint": "0e5128f04a12",
+    "dismissed": [],
+    "images": {
+      "image.png": "52f19cfdebfe",
+      "image-1.png": "1b691f319491",
+      "image-2.png": "968c7786cb20",
+      "image-3.png": "390f568429f0"
+    },
+    "blocks": "039ae2dee8ce db2c65bad1d0 60ea08dc37e4 391e8f24d0b5 237464017418 9abd964f078e b594bd5a9aa3 0f312b4eee7f b65d47d4a8ab 8c07c99b316e 124d8bdf7ca8 98612cc550ea 81af56d5ae7b 452ea4e19799 829c3a6021ba 9cadf3c1e928 345d1410f6ba a65465d3d6f3 f35bb665b5c5 f9a182c9371c 5f066bfe41ea 24789bdf0ab5 b35ee67cde1f 7a03196ce4d2 feef9b12e462 921c44e8db29 3cb59ba2f95f 874a9ebc4e6f a4caa0e901f6 1f04df0b8080 5de2db0cf2be 308a4d79f771 4053fb50fe9b 51a7e8cfd9a7 717aa2ccaa21 4bab81384790 be9e45e8a145 00feb0c81b58 a5d5fb4ae4ba f8c1ff8249dd f6b955fcf6ca 3a73784f3a1a 874a9ebc4e6f 3e54bcf301b0 8e510fb230d4 e9617372050a 9bd0bc4f17e8 1ffcac15fd6b 6f6f4dc5aed9 e8e4a9e463f4 7e3f10ff9899 89feee4b2f08 fc0cfd60768b 51729f0b2b9d 874a9ebc4e6f 025210b45b75 7ad1a02b8a82 6c25cc71e75c 1487dd103d66 1e88b449557b 2ef81f462e5c 7cf166b59c7e 711d187e46ed a89531a0227f fdb219611fe3 91e2befed3d9 b5f9c9f392ed eda12b7c36da 89c3ad247a80 cc38d2d18bcd 30544a1c96d8 b007fb9ec57c b9bed58ffe3b"
+  }
+}

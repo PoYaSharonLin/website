@@ -8,19 +8,19 @@ draft: false
 checks: mhe
 ---
 
-This post continues the series on the course Experiments and Causal Inference, taught by Prof. Jaewon Yoo. See [Chapter 2](../causal_inference_chapter_2/) for the reading sequence and the experimental ideal.
+This post continues the series on the course Experiments and Causal Inference, taught by Prof. Jaewon Yoo. See [Chapter 2](../causal_inference_chapter_2/) for the reading sequence and the experimental ideal. This post is in progress and covers section 3.1.1 so far. Page numbers refer to the March 2008 manuscript of *Mostly Harmless Econometrics*.
 
 # Chapter 3: Making Regression Make Sense
 In this chapter, we are going to make regression make sense by first understanding the regression fundamentals and then understanding how to interpret regression causally. Thus, we can expect quite a few theorems to be proved, particularly in 3.1. 
 
 ## 3.1 Regression Fundamentals
-The textbook reviews four properties of regression: 
-1. The intimate connection between the population regression function and the conditional expectation function (CEF).
-2. How and why regression coefficients change as covariates are added to or removed from the model.
-3. The close link between regression and other "control strategies" such as matching.
-4. The sampling distribution of regression estimates.
+The textbook reviews four properties of regression. In the book's words (pages 22 and 23), they are: 
+1. "the intimate connection between the population regression function and the conditional expectation function" (CEF)
+2. "how and why regression coefficients change as covariates are added or removed from the model"
+3. "the close link between regression and other 'control strategies' such as matching"
+4. "the sampling distribution of regression estimates"
 
-The first property is important because it justifies using regression even when the true relationship is not linear: regression still provides the best linear approximation to the CEF (Theorem 3.1.6). 
+The first property is important because it justifies using regression even when the true relationship is not linear: regression still provides the best linear approximation to the CEF (Theorem 3.1.6). The book covers the first property in sections 3.1.1 and 3.1.2, the second mainly in section 3.2.2, the third in section 3.3.1, and the fourth in section 3.1.3. 
 
 ### 3.1.1 Economic Relationships and the Conditional Expectation Function
 Before we dive into the details, it might be helpful to keep the following questions in mind to understand why the authors cite a schooling example and follow it with three theorems. We will revisit these questions in the summary section, and I hope the relationships will have become clearer by then. 
@@ -32,9 +32,9 @@ Before we dive into the details, it might be helpful to keep the following quest
 
 - According to Theorem 3.1.1 (decomposition, $\varepsilon_i$), the CEF is the ideal thing to know because the average of the residual does not depend on $X_i$. 
 - According to Theorem 3.1.2 (prediction, minimum mean squared error), the CEF is the ideal thing to know because it has the smallest mean squared error among all functions of $X_i$.
-- According to Theorem 3.1.3 (analysis of variance, $R^2$), the CEF is the ideal thing to know because it accounts for all the variation in $Y_i$ that $X_i$ can explain, which is the between-group variation. 
+- According to Theorem 3.1.3 (analysis of variance), the CEF is the ideal thing to know because it accounts for all the variation in $Y_i$ that $X_i$ can explain, which is the between-group variation. 
 
-Now, let's follow the sequence of the book. In section 3.1.1, the authors start off with the connection between schooling and earnings as an example of "systematic randomness": on average, people with more education earn more than people with less education. This does not mean that schooling causes earnings to increase, but it does mean that schooling predicts earnings, and the CEF summarizes this predictive power. Imagine we were the authors: what would we do if we wanted to show that the CEF summarizes how schooling predicts earnings? We would probably first plot the real earnings data at each level of schooling and then add a layer of the CEF on top of that. This way, readers could see both how average earnings change with schooling and how much individual earnings still vary around that average. This is exactly what the authors do in Figure 3.1.1. 
+Now, let's follow the sequence of the book. In section 3.1.1, the authors start off with the connection between schooling and earnings as an example of "systematic randomness": on average, people with more education earn more than people with less education. This does not mean that schooling causes earnings to increase, but it does mean that schooling predicts earnings, and the CEF summarizes this predictive power. Imagine we were the authors: what would we do if we wanted to show that the CEF summarizes how schooling predicts earnings? We would probably first plot the real earnings data at a few levels of schooling and then add a layer of the CEF on top of that. This way, readers could see both how average earnings change with schooling and how much individual earnings still vary around that average. This is exactly what the authors do in Figure 3.1.1. 
 
 
 ![Figure 3.1.1 from Mostly Harmless Econometrics: distributions of log weekly earnings at 4, 8, 12, and 16 years of completed education, with the CEF of average log weekly earnings given schooling drawn as a line of black dots](image.png)
@@ -224,8 +224,8 @@ $$
 
 We finally reach $V(Y_i) = V(E[Y_i \mid X_i]) + E[V(Y_i \mid X_i)]$, where $V(E[Y_i \mid X_i])$ is the between-group variation and $E[V(Y_i \mid X_i)]$ is the average within-group variation. 
 
-### 3.1 Summary
-There are two main takeaways in this section. The first is that the overall average can be derived in two ways: gray shapes → black dots → overall average, or gray shapes → one big shape → overall average. The derivation of the formula and a table example are provided for better understanding. The second takeaway regards the intimate relationship between the population regression function and the conditional expectation function (CEF): the CEF is the target, and the population regression function is the best linear approximation to it (Theorem 3.1.6). The CEF is the ideal target because of three properties: 1. the average of the residual does not depend on $X_i$, so the residual is uncorrelated with any function of $X_i$, 2. the CEF has the smallest mean squared error among all functions of $X_i$, and 3. the CEF accounts for all the variation in $Y_i$ that $X_i$ can explain, which is the between-group variation.
+### 3.1.1 Summary
+There are two main takeaways in this section. The first is that the overall average can be derived in two ways: gray shapes → black dots → overall average, or gray shapes → one big shape → overall average. The derivation of the formula and a table example are provided for better understanding. The second takeaway regards the intimate relationship between the population regression function and the conditional expectation function (CEF): the CEF is the target, and the population regression function is the best linear approximation to it (Theorem 3.1.6, which is still to come in section 3.1.2). The CEF is the ideal target because of three properties: 1. the average of the residual does not depend on $X_i$, so the residual is uncorrelated with any function of $X_i$, 2. the CEF has the smallest mean squared error among all functions of $X_i$, and 3. the CEF accounts for all the variation in $Y_i$ that $X_i$ can explain, which is the between-group variation.
 
 ## 3.2 Regression and Causality
 

@@ -3,26 +3,26 @@ title: "Mostly Harmless Econometrics Chapter 2: A whole new world, a new fantast
 date: 2026-12-01
 tags: ["stats", "causal-inference"]
 categories: ["research"]
-description: "This blog is a reflection on the course Experiments and Causal Inference, taught by Prof. Jaewon Yoo, and the readings are the ones Prof. Yoo suggested. It focuses on putting the formulas together to build a solid understanding."
+description: "This post is a reflection on the course Experiments and Causal Inference, taught by Prof. Jaewon Yoo, and the readings are the ones Prof. Yoo suggested. It focuses on putting the formulas together to build a solid understanding."
 draft: false
 checks: mhe
 ---
 
 # Materials Reading Sequence 
 
-This blog is a reflection on the course Experiments and Causal Inference, taught by Prof. Jaewon Yoo, and the readings are the ones Prof. Yoo suggested. It focuses on putting the formulas together to build a solid understanding. There are three main materials in this course: *The Effect* by Nick Huntington-Klein, *Mostly Harmless Econometrics* by Angrist and Pischke, and *Causal Inference for Statistics, Social, and Biomedical Sciences* by Imbens and Rubin. 
+This post is a reflection on the course Experiments and Causal Inference, taught by Prof. Jaewon Yoo, and the readings are the ones Prof. Yoo suggested. It focuses on putting the formulas together to build a solid understanding. There are three main materials in this course: *The Effect* by Nick Huntington-Klein, *Mostly Harmless Econometrics* by Angrist and Pischke, and *Causal Inference for Statistics, Social, and Biomedical Sciences* by Imbens and Rubin. 
 
 For first-timers, I recommend reading *The Effect* as the main reference and reading the other two when you need more context. *The Effect* is written in a more casual and intuitive way, with daily-life examples. This will help you prepare for concepts such as the potential outcomes framework and counterfactuals, which might be an unfamiliar way of thinking. 
 
-This time, I will go through the readings starting from *Mostly Harmless Econometrics* by Angrist and Pischke, mostly because of how it arranges its content, moving from random assignment through regression and instrumental variables to panel data methods and beyond. The content in these blogs is mainly meant to show the complete derivations, so that we can understand how the formulas develop and how they connect with the intuitive understanding. 
+This time, I will go through the readings starting from *Mostly Harmless Econometrics* by Angrist and Pischke, mostly because of how it arranges its content, moving from random assignment through regression and instrumental variables to panel data methods and beyond. The content in these posts is mainly meant to show the complete derivations, so that we can understand how the formulas develop and how they connect with the intuitive understanding. Page numbers refer to the March 2008 manuscript of *Mostly Harmless Econometrics*. 
 
 
 # Chapter 2: The Experimental Ideal 
-Chapter 1 is more philosophical and would be a great reference for people who are writing research proposals for PhD applications. Yet it is skipped in this blog, as there are not many formulas to discuss. 
+Chapter 1 is more philosophical and would be a great reference for people who are writing research proposals for PhD applications. Yet it is skipped in this post, as there are not many formulas to discuss. 
 
 
 ## 2.1 Selection Problem 
-For a causal relationship to be established, we need to know the difference between the outcome with treatment and the outcome without treatment for the same individual, which is $Y_{1i} - Y_{0i}$, written as formula 1. However, in the real world, we can only infer causal effects from the observed data, which consists of the baseline outcome + the treatment effect, written as formula 2. The baseline outcome can be thought of as what would happen to the individual without treatment, such as the health a patient would have had without going to the hospital. 
+For a causal relationship to be established, we need to know the difference between the outcome with treatment and the outcome without treatment for the same individual, which is $Y_{1i} - Y_{0i}$, written as formula 1. However, in the real world, we can only infer causal effects from the observed data, which consists of the baseline outcome + the treatment effect for those who are treated, written as formula 2. The baseline outcome can be thought of as what would happen to the individual without treatment, such as the health a patient would have had without going to the hospital. 
 
 Formula 1: Causal effect at the individual level
 
@@ -40,9 +40,9 @@ $$
 \end{aligned}
 $$
 
-Now, according to formula 2, we can take the expectation of the observed outcome at the population level, which is written as formula 3. However, as we rewrite the formula, we can see that we can't calculate the causal effect at the population level for the same group, $D_i = 1$ and $D_i = 0$. 
+Now, at the population level, we can use formula 2 to rewrite the difference in average observed outcomes between the treated and the untreated, which is written as formula 3. However, as we rewrite the formula, we can see that this is not a causal effect, because its two terms come from different groups, $D_i = 1$ and $D_i = 0$. 
 
-Formula 3: Observed outcome at the population level
+Formula 3: Observed difference in averages
 
 $$
 \begin{aligned}
@@ -69,12 +69,12 @@ $$
 Angrist and Pischke name the second part selection bias without dwelling on the term, but the hospital example they provide shows why the name fits. In the example, the authors mention "Because the sick are more likely than the healthy to seek treatment, those who were hospitalized have worse $Y_{0i}$'s, making selection bias negative in this example". The quote implies that one's baseline affects one's selection of treatment, which might be the reason why the second part is called selection bias. 
 
 ### 2.1 Summary 
-In short, in this section, formula 1 defines the causal effect at the individual level, and formula 2 shows that the observed outcome can be defined as causal effect + baseline outcome. Then we move from the individual level to the population level. We use formula 2 to rewrite the observed outcome at the population level, which is formula 3. However, we can't calculate the causal effect for the same group just by substitution. Therefore, we need to add and subtract $E[Y_{0i} \mid D_i = 1]$. Formula 4 shows how the observed outcome at the population level can also be defined as causal effect + baseline outcome difference (selection bias, as it is called in *Mostly Harmless Econometrics*).
+In short, in this section, formula 1 defines the causal effect at the individual level, and formula 2 shows that the observed outcome can be written as the baseline outcome + the causal effect for those who are treated. Then we move from the individual level to the population level. We use formula 2 to rewrite the observed difference in averages between the treated and the untreated, which is formula 3. However, we can't calculate the causal effect for the same group just by substitution. Therefore, we need to add and subtract $E[Y_{0i} \mid D_i = 1]$. Formula 4 shows how the observed difference in averages can also be written as the causal effect on the treated + baseline outcome difference (selection bias, as it is called in *Mostly Harmless Econometrics*).
 
 ## 2.2 Random Assignment Solves the Selection Problem 
 Random assignment is widely used even without knowledge of causal inference. For example, in a clinical trial, patients are randomly assigned to treatment and control groups. This is because random assignment can solve the selection problem. In this section, we derive mathematically how random assignment solves the selection problem. 
 
-According to formula 4, the second part is the selection bias. If we can make the second part equal to zero, then we can calculate the causal effect for the same group without any bias. That means we need to make $E[Y_{0i} \mid D_i = 1] = E[Y_{0i} \mid D_i = 0]$. In other words, the baseline outcomes for the treatment group and the control group should be equal.
+According to formula 4, the second part is the selection bias. If we can make the second part equal to zero, then we can calculate the causal effect for the same group without any bias. That means we need to make $E[Y_{0i} \mid D_i = 1] = E[Y_{0i} \mid D_i = 0]$. In other words, the average baseline outcomes for the treatment group and the control group should be equal.
 
 Formula 5: Selection bias equals zero 
 
@@ -102,14 +102,14 @@ $$
 E[Y_{1i} \mid D_i = 1] - E[Y_{0i} \mid D_i = 1] = E[Y_{1i} - Y_{0i} \mid D_i = 1] = E[Y_{1i} - Y_{0i}]
 $$
 
-This is arguably the main payoff of random assignment: the simple difference in group averages tells us the causal effect not just for those who happened to be treated, but for a randomly chosen individual from the population. 
+This is a second payoff of random assignment: the simple difference in group averages tells us the causal effect not just for those who happened to be treated, but for a randomly chosen individual from the population. 
 
 ### 2.2 Summary 
-In the previous section, we derived the selection bias term, and in this section we showed that selection bias equals zero when the average no-treatment potential outcome $Y_{0i}$ is the same for the treated and the untreated. Random assignment guarantees this by making the potential outcomes independent of treatment $D_i$ (independence is sufficient, though not strictly required). In plain words, whether a participant receives the treatment is unrelated to their potential outcomes, which makes the groups' baselines the same on average, so any difference measured afterwards can be attributed to the treatment itself. On top of that, the effect on the treated then equals the population average treatment effect (formula 5.1). 
+In the previous section, we derived the selection bias term, and in this section we showed that selection bias equals zero when the average no-treatment potential outcome $Y_{0i}$ is the same for the treated and the untreated. Random assignment guarantees this by making the potential outcomes independent of treatment $D_i$ (independence is sufficient, though not strictly required). In plain words, whether a participant receives the treatment is unrelated to their potential outcomes, which makes the groups' baselines the same on average, so the difference in average outcomes measured afterwards can be attributed to the treatment itself. On top of that, the effect on the treated then equals the population average treatment effect (formula 5.1). 
 
 
 ## 2.3 Regression Analysis 
-The way I personally think about how the regression model is formulated is to see the formula as another form that represents baseline outcome + treatment effect + something that makes zero adding possible. Following the textbook, we first assume that the treatment effect is the same for everyone, $Y_{1i} - Y_{0i} = \rho$, a constant. Without this assumption, $Y_{1i} - Y_{0i}$ would differ across individuals and could not be a single coefficient. 
+The way I personally think about how the regression model is formulated is to see the formula as another form that represents baseline outcome + treatment effect + a leftover term that appears when we add and subtract the same value. Following the textbook, we first assume that the treatment effect is the same for everyone, $Y_{1i} - Y_{0i} = \rho$, a constant. Without this assumption, $Y_{1i} - Y_{0i}$ would differ across individuals and could not be a single coefficient. 
 
 Formula 6: Regression model derivation
 
@@ -122,7 +122,7 @@ $$
 \end{aligned}
 $$
 
-The most familiar form of a regression line is $y = ax + b$, and if we think of the regression model at the individual level, we get $y_i = ax_i + b + e_i$. The former is the average line across all samples, whereas the latter represents an individual data point on the chart. 
+The most familiar form of a regression line is $y = ax + b$, and if we think of the regression model at the individual level, we get $y_i = ax_i + b + e_i$. The former is the average line across all observations, whereas the latter represents an individual data point on the chart. 
 
 The regression model $y_i = b + ax_i + e_i$ can thus be seen as $Y_i = \alpha + \rho\,D_i + \eta_i$, where $\alpha$ represents the expected value of the baseline outcome $E[Y_{0i}]$, $\rho$ is the treatment effect $Y_{1i} - Y_{0i}$, which, as assumed above, is the same for every individual (a constant treatment effect), and $\eta_i$ indicates the deviation of observation $i$ from the average, $Y_{0i} - E[Y_{0i}]$. Formula 2.3.1 on page 17 of *Mostly Harmless Econometrics* illustrates the derivation. Angrist and Pischke call it the short regression later in section 2.3, because it is compared with a "longer" version, which includes more covariates (or controls) in statistical terms, or more features in machine learning terms. 
 
@@ -132,9 +132,9 @@ $$
 Y_i = \alpha + \rho\,D_i + \eta_i
 $$
 
-Now, let's derive the treatment effect from formula 7 by treating the treatment effect as the difference between the treated and the untreated. According to the derivation, the treatment effect can thus be separated out as the symbol $\rho$. 
+Now, let's use formula 7 to write the difference in average outcomes between the treated and the untreated. The treatment effect $\rho$ separates out, with one term left over. 
 
-Formula 8: Treatment effect using the regression model
+Formula 8: Observed difference in averages using the regression model
 
 $$
 \begin{aligned}
