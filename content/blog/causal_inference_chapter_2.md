@@ -5,6 +5,7 @@ tags: ["stats", "causal-inference"]
 categories: ["research"]
 description: "This blog is a reflection on the course Experiments and Causal Inference, taught by Prof. Jaewon Yoo, and the readings are the ones Prof. Yoo suggested. It focuses on putting the formulas together to build a solid understanding."
 draft: false
+checks: mhe
 ---
 
 # Materials Reading Sequence 
@@ -116,14 +117,14 @@ $$
 \begin{aligned}
 &\text{start from formula 2:} \\
 &Y_i = Y_{0i} + (Y_{1i} - Y_{0i})\,D_i \\
-&\text{assume a constant effect } Y_{1i} - Y_{0i} = \rho \text{, then add and subtract } E(Y_{0i}) \text{ on the right-hand side:} \\
-&Y_i = \underbrace{E(Y_{0i})}_{\alpha} + \underbrace{(Y_{1i} - Y_{0i})}_{\rho}\,D_i + \underbrace{Y_{0i} - E(Y_{0i})}_{\eta_i}
+&\text{assume a constant effect } Y_{1i} - Y_{0i} = \rho \text{, then add and subtract } E[Y_{0i}] \text{ on the right-hand side:} \\
+&Y_i = \underbrace{E[Y_{0i}]}_{\alpha} + \underbrace{(Y_{1i} - Y_{0i})}_{\rho}\,D_i + \underbrace{Y_{0i} - E[Y_{0i}]}_{\eta_i}
 \end{aligned}
 $$
 
 The most familiar form of a regression line is $y = ax + b$, and if we think of the regression model at the individual level, we get $y_i = ax_i + b + e_i$. The former is the average line across all samples, whereas the latter represents an individual data point on the chart. 
 
-The regression model $y_i = b + ax_i + e_i$ can thus be seen as $Y_i = \alpha + \rho\,D_i + \eta_i$, where $\alpha$ represents the expected value of the baseline outcome $E(Y_{0i})$, $\rho$ is the treatment effect $Y_{1i} - Y_{0i}$, which, as assumed above, is the same for every individual (a constant treatment effect), and $\eta_i$ indicates the deviation of observation $i$ from the average, $Y_{0i} - E(Y_{0i})$. Formula 2.3.1 on page 17 of *Mostly Harmless Econometrics* illustrates the derivation. Angrist and Pischke call it the short regression later in section 2.3, because it is compared with a "longer" version, which includes more covariates (or controls) in statistical terms, or more features in machine learning terms. 
+The regression model $y_i = b + ax_i + e_i$ can thus be seen as $Y_i = \alpha + \rho\,D_i + \eta_i$, where $\alpha$ represents the expected value of the baseline outcome $E[Y_{0i}]$, $\rho$ is the treatment effect $Y_{1i} - Y_{0i}$, which, as assumed above, is the same for every individual (a constant treatment effect), and $\eta_i$ indicates the deviation of observation $i$ from the average, $Y_{0i} - E[Y_{0i}]$. Formula 2.3.1 on page 17 of *Mostly Harmless Econometrics* illustrates the derivation. Angrist and Pischke call it the short regression later in section 2.3, because it is compared with a "longer" version, which includes more covariates (or controls) in statistical terms, or more features in machine learning terms. 
 
 Formula 7: Short regression model written with symbols 
 
@@ -143,17 +144,17 @@ $$
 \end{aligned}
 $$
 
-This leaves us with $E[\eta_i \mid D_i = 1] - E[\eta_i \mid D_i = 0]$. To explain the leftover term intuitively, we replace $\eta_i$ with $Y_{0i} - E(Y_{0i})$. Since $E(Y_{0i})$ is a constant, conditioning on $D_i$ leaves it unchanged. 
+This leaves us with $E[\eta_i \mid D_i = 1] - E[\eta_i \mid D_i = 0]$. To explain the leftover term intuitively, we replace $\eta_i$ with $Y_{0i} - E[Y_{0i}]$. Since $E[Y_{0i}]$ is a constant, conditioning on $D_i$ leaves it unchanged. 
 
 Formula 9: Selection bias from the regression model and the potential outcome model
 
 $$
 \begin{aligned}
-E[\eta_i \mid D_i = 1] &= E[Y_{0i} \mid D_i = 1] - E\big[E(Y_{0i}) \mid D_i = 1\big] \\
-&= E[Y_{0i} \mid D_i = 1] - E(Y_{0i}) \\[4pt]
-E[\eta_i \mid D_i = 0] &= E[Y_{0i} \mid D_i = 0] - E\big[E(Y_{0i}) \mid D_i = 0\big] \\
-&= E[Y_{0i} \mid D_i = 0] - E(Y_{0i}) \\[4pt]
-E[\eta_i \mid D_i = 1] - E[\eta_i \mid D_i = 0] &= E[Y_{0i} \mid D_i = 1] - E(Y_{0i}) - \big(E[Y_{0i} \mid D_i = 0] - E(Y_{0i})\big) \\
+E[\eta_i \mid D_i = 1] &= E[Y_{0i} \mid D_i = 1] - E\big[E[Y_{0i}] \mid D_i = 1\big] \\
+&= E[Y_{0i} \mid D_i = 1] - E[Y_{0i}] \\[4pt]
+E[\eta_i \mid D_i = 0] &= E[Y_{0i} \mid D_i = 0] - E\big[E[Y_{0i}] \mid D_i = 0\big] \\
+&= E[Y_{0i} \mid D_i = 0] - E[Y_{0i}] \\[4pt]
+E[\eta_i \mid D_i = 1] - E[\eta_i \mid D_i = 0] &= E[Y_{0i} \mid D_i = 1] - E[Y_{0i}] - \big(E[Y_{0i} \mid D_i = 0] - E[Y_{0i}]\big) \\
 &= E[Y_{0i} \mid D_i = 1] - E[Y_{0i} \mid D_i = 0]
 \end{aligned}
 $$

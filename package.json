@@ -3,6 +3,9 @@
   "version": "1.0.0",
   "description": "Personal website and portfolio.",
   "main": "index.js",
+  "scripts": {
+    "check": "node checks/check-posts.mjs"
+  },
   "keywords": [
     "hugo",
     "portfolio"
@@ -14,6 +17,8 @@
     "@tailwindcss/forms": "^0.5.9",
     "@tailwindcss/typography": "^0.5.15",
     "autoprefixer": "^10.4.20",
+    "cspell": "^9.8.0",
+    "harper.js": "^3.2.0",
     "postcss": "^8.4.49",
     "postcss-cli": "^11.0.1",
     "postcss-import": "^16.1.0",

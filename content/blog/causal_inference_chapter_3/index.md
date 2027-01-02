@@ -5,6 +5,7 @@ tags: ["stats", "causal-inference"]
 categories: ["research"]
 description: "Notes on chapter 3 of Mostly Harmless Econometrics, part of a series reflecting on the course Experiments and Causal Inference taught by Prof. Jaewon Yoo."
 draft: false
+checks: mhe
 ---
 
 This post continues the series on the course Experiments and Causal Inference, taught by Prof. Jaewon Yoo. See [Chapter 2](../causal_inference_chapter_2/) for the reading sequence and the experimental ideal.
@@ -61,10 +62,10 @@ Before we get into the derivation, let's understand what this formula wants to p
 | $g_y$ (column total) | 0.5 | 0.5 | 1 |
 
 The formula says that the overall mean equals the two-stage version. 
-- Overall mean: $E(Y) = 6 \times 0.5 + 7 \times 0.5 = 6.5$
+- Overall mean: $E[Y] = 6 \times 0.5 + 7 \times 0.5 = 6.5$
 - Two-stage version: 
-  1. For $X = 12$: $E(Y \mid X = 12) = 6 \times (0.4 / 0.6) + 7 \times (0.2 / 0.6) \approx 6.33$
-  2. For $X = 16$: $E(Y \mid X = 16) = 6 \times (0.1 / 0.4) + 7 \times (0.3 / 0.4) = 6.75$
+  1. For $X = 12$: $E[Y \mid X = 12] = 6 \times (0.4 / 0.6) + 7 \times (0.2 / 0.6) \approx 6.33$
+  2. For $X = 16$: $E[Y \mid X = 16] = 6 \times (0.1 / 0.4) + 7 \times (0.3 / 0.4) = 6.75$
   3. Weight the groups: $6.33 \times 0.6 + 6.75 \times 0.4 \approx 6.5$ (exactly 6.5 without rounding)
 
 

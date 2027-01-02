@@ -1,0 +1,23 @@
+{
+  "version": "0.2",
+  "language": "en-US",
+  "words": [
+    "Angrist",
+    "ANOVA",
+    "counterfactual",
+    "counterfactuals",
+    "covariate",
+    "covariates",
+    "Fubini",
+    "Imbens",
+    "Jaewon",
+    "MMSE",
+    "Pischke",
+    "regressor"
+  ],
+  "ignoreRegExpList": [
+    "/\\$\\$[\\s\\S]*?\\$\\$/g",
+    "/\\$[^$\\n]+\\$/g",
+    "/\\]\\([^)]*\\)/g"
+  ]
+}
