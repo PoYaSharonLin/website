@@ -2,6 +2,7 @@
 //
 //   node checks/review.mjs status [post...]
 //   node checks/review.mjs record <post> <fingerprint> [--dismiss "finding: reason"]...
+//   node checks/review.mjs check             fails if a published post needs a review
 //
 // The fingerprint covers the text and the images. Changing `draft:` or
 // `checks:`, or only spacing, does not change it.
@@ -68,6 +69,17 @@ function status(files) {
   }
 }
 
+// Used before a push. Drafts that need a review are listed but do not fail.
+function check() {
+  const records = readRecords();
+  const outdated = findPosts().filter((post) => records[post.file]?.fingerprint !== snapshot(post).fingerprint);
+  if (!outdated.length) return console.log("\nPASSED: every post was reviewed in its current version.");
+  status(outdated.map((post) => path.join(ROOT, post.file)));
+  const blocking = outdated.filter((post) => !post.draft).length;
+  console.log(blocking ? "\nFAILED: published posts need a review." : "\nPASSED: only drafts still need a review.");
+  process.exitCode = blocking ? 1 : 0;
+}
+
 function record([file, fingerprint, ...rest]) {
   const dismissed = [];
   while (rest.length) {
@@ -79,10 +91,10 @@ function record([file, fingerprint, ...rest]) {
   const now = snapshot(post);
   if (now.fingerprint !== fingerprint)
     throw new Error(`Not recorded: ${post.file} is now ${now.fingerprint}, so it changed after it was reviewed.`);
-  const check = spawnSync(process.execPath, [path.join(ROOT, "checks", "check-posts.mjs"), "--strict", path.join(ROOT, post.file)], {
+  const automatic = spawnSync(process.execPath, [path.join(ROOT, "checks", "check-posts.mjs"), "--strict", path.join(ROOT, post.file)], {
     encoding: "utf8",
   });
-  if (check.status !== 0) throw new Error(`Not recorded: the automatic checks do not pass.\n${check.stdout}${check.stderr}`);
+  if (automatic.status !== 0) throw new Error(`Not recorded: the automatic checks do not pass.\n${automatic.stdout}${automatic.stderr}`);
 
   const records = readRecords();
   const today = new Date();
@@ -101,7 +113,8 @@ try {
   const [command, ...rest] = process.argv.slice(2);
   if (command === "status") status(rest);
   else if (command === "record") record(rest);
-  else throw new Error("Use: node checks/review.mjs status  or  node checks/review.mjs record <post> <fingerprint>");
+  else if (command === "check") check();
+  else throw new Error("Use: node checks/review.mjs status, check, or record <post> <fingerprint>");
 } catch (error) {
   console.error(error.message);
   process.exitCode = 1;

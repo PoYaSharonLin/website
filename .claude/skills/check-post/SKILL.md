@@ -91,4 +91,4 @@ Then ask which findings to **fix** and which to **dismiss**. For each one dismis
    ```
 
    Never record a review that has open findings or a pass you skipped. If the command says the post changed, review that change first.
-5. Tell the user what was fixed, what was dismissed, and that the review is recorded. If the post is open in an editor, remind them to reload it.
+5. Tell the user what was fixed, what was dismissed, and that the review is recorded. Remind them to commit `checks/reviews.json` together with the post, because the pre-push hook only accepts a committed record. If the post is open in an editor, remind them to reload it.

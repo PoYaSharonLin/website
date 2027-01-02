@@ -33,6 +33,14 @@ hugo server -D
 
 Please note that the changes will take several minutes to reflect on github server. 
 
+### 03 Check posts about Mostly Harmless Econometrics
+Posts with `checks: mhe` in their front matter are tested before every `git push`. The push is blocked if a published post:
+
+- fails the automatic checks (`npm run check`), or
+- has changed since its last review with `/check-post` in Claude Code.
+
+Drafts only get a warning. Run `npm install` once after cloning to turn this on. To skip it in an emergency, use `git push --no-verify`. The rules are in `checks/style-guide.md`.
+
 ---
 
 ## How to run it on your own machine

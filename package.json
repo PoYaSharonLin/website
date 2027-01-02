@@ -4,7 +4,8 @@
   "description": "Personal website and portfolio.",
   "main": "index.js",
   "scripts": {
-    "check": "node checks/check-posts.mjs"
+    "check": "node checks/check-posts.mjs",
+    "prepare": "git config core.hooksPath .githooks || true"
   },
   "keywords": [
     "hugo",
